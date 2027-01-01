@@ -1,0 +1,6 @@
+{
+  "name": "KANARI English Idioms Part 2 — Revised Edition",
+  "description": "Proofread and restructured edition of English Idioms Part 2 (KANARI DESIGN) with 22 units of 16 idioms, phrasal verb equivalents, integrated 15-question practice sections, applied reading passages, and print-ready PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

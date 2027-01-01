@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-arabic: "Cairo", system-ui, sans-serif;
+  --color-kanari-navy: #0a224e;
+  --color-kanari-gold: #c9972e;
+  --color-kanari-cream: #fcf8ee;
+  --color-kanari-teal: #a9e2e6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-arabic {
+    font-family: var(--font-arabic);
+    direction: rtl;
+  }
+}
+
+/* Exact A4 print styling for full PDF export */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .book-page-sheet {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    overflow: hidden !important;
+  }
+
+  .book-page-sheet:last-child {
+    page-break-after: auto !important;
+    break-after: auto !important;
+  }
+}
+
+/* Subtle ribbon banner tails matching the original PDF */
+.kanari-ribbon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #b5e7ea 0%, #9ad6dc 100%);
+  color: #0e1e36;
+  padding: 0.42rem 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  border-top: 1px solid rgba(10, 34, 78, 0.14);
+  border-bottom: 1px solid rgba(10, 34, 78, 0.14);
+}
+
+.kanari-ribbon::before,
+.kanari-ribbon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 100%;
+  background: inherit;
+}
+
+.kanari-ribbon::before {
+  left: -13px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 72% 50%);
+}
+
+.kanari-ribbon::after {
+  right: -13px;
+  clip-path: polygon(0 0, 100% 0, 28% 50%, 100% 100%, 0 100%);
+}
+
+/* Subtle paper grain shadow for desktop book spread feel */
+.book-page-sheet {
+  background: #ffffff;
+  box-shadow:
+    0 20px 45px -15px rgba(10, 34, 78, 0.14),
+    0 4px 12px -4px rgba(10, 34, 78, 0.08);
+}
